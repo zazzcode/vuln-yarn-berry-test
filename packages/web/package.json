@@ -1,0 +1,21 @@
+{
+  "name": "@harborview/web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Renders the demo site into static HTML at build time.",
+  "license": "MIT",
+  "main": "src/render.js",
+  "scripts": {
+    "build": "node scripts/build.js --out dist",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@harborview/shared": "workspace:*",
+    "escape-html": "patch:escape-html@npm%3A1.0.3#~/.yarn/patches/escape-html-npm-1.0.3-376c22ee74.patch",
+    "json5": "2.2.1",
+    "node-serialize": "0.0.4"
+  },
+  "devDependencies": {
+    "minimist": "1.2.5"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@harborview/api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small HTTP API with a WebSocket event stream.",
+  "license": "MIT",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node bin/serve.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@harborview/shared": "workspace:*",
+    "json5": "2.2.1",
+    "page": "1.11.6",
+    "strip-ansi": "4.0.0",
+    "ws": "8.17.0"
+  }
+}

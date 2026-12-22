@@ -1,0 +1,23 @@
+diff --git a/index.js b/index.js
+index bf9e226f4e872bee53a930739e5381d013c47568..06eb265bf7c9bce54de53eb6990a4548f44ce101 100644
+--- a/index.js
++++ b/index.js
+@@ -13,7 +13,7 @@
+  * @private
+  */
+ 
+-var matchHtmlRegExp = /["'&<>]/;
++var matchHtmlRegExp = /["'&<>`]/;
+ 
+ /**
+  * Module exports.
+@@ -60,6 +60,9 @@ function escapeHtml(string) {
+       case 62: // >
+         escape = '&gt;';
+         break;
++      case 96: // `
++        escape = '&#96;';
++        break;
+       default:
+         continue;
+     }

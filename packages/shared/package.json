@@ -1,0 +1,14 @@
+{
+  "name": "@harborview/shared",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Helpers shared by the API and the web renderer.",
+  "license": "MIT",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "cookie-parser": "1.4.6"
+  }
+}

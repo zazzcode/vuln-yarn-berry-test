@@ -1,0 +1,8 @@
+// The demo site the build script renders.
+{
+  title: 'Harbor notes',
+  pages: [
+    { title: 'Home', body: 'Welcome to the harbor.' },
+    { title: 'Tide tables', body: 'High water at 06:12 & 18:40.' },
+  ],
+}

@@ -1,0 +1,6 @@
+// Settings for the sample API.
+{
+  port: 3000,
+  greeting: 'hello from the api',
+  eventsPath: '/events',
+}
