@@ -6,10 +6,10 @@ const path = require('node:path');
 const { once } = require('node:events');
 const { WebSocket } = require('ws');
 const { createApp } = require('../src/app.js');
-const { parseConfig, loadConfig } = require('../src/config.js');
+const { parseConfig, readConfig } = require('../src/config.js');
 
 async function start(t) {
-  const config = loadConfig(path.join(__dirname, '..', 'config', 'api.json5'));
+  const config = readConfig(path.join(__dirname, '..', 'config', 'api.json5'));
   const server = createApp(config);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');

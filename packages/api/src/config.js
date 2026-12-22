@@ -16,8 +16,8 @@ function parseConfig(text) {
   };
 }
 
-function loadConfig(file = defaultFile) {
+function readConfig(file = defaultFile) {
   return parseConfig(fs.readFileSync(file, 'utf8'));
 }
 
-module.exports = { parseConfig, loadConfig };
+module.exports = { parseConfig, readConfig };
