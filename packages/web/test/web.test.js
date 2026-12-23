@@ -76,6 +76,7 @@ test('a __proto__ key in the site description does not count as its content', ()
 
 test('command line options cannot reach a prototype', (t) => {
   t.after(() => delete Function.prototype.fromArgv);
-  options(['--_.concat.constructor.prototype.fromArgv', '1', '--out', 'x']);
+  const opts = options(['--_.concat.constructor.prototype.fromArgv', '1', '--out', 'x']);
+  assert.equal(opts.out, 'x');
   assert.equal((() => {}).fromArgv, undefined);
 });
