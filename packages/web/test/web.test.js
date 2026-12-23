@@ -69,3 +69,14 @@ test('build options keep strings as text and accept both spellings', () => {
 test('build fails when the site file is missing', () => {
   assert.throws(() => build(['--site', 'content/none.json5', '--dry-run'], pkg), { code: 'ENOENT' });
 });
+
+test('a __proto__ key in the site description does not count as its content', () => {
+  assert.throws(() => readSite("{ '__proto__': { title: 'T', pages: [] } }"), /title and a list of pages/);
+});
+
+test('command line options cannot reach a prototype', (t) => {
+  t.after(() => delete Function.prototype.fromArgv);
+  const opts = options(['--_.concat.constructor.prototype.fromArgv', '1', '--out', 'x']);
+  assert.equal(opts.out, 'x');
+  assert.equal((() => {}).fromArgv, undefined);
+});

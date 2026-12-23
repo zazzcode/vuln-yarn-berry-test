@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@harborview/shared": "workspace:*",
-    "json5": "2.2.1",
+    "json5": "2.2.3",
     "page": "1.11.6",
     "strip-ansi": "4.0.0",
     "ws": "8.17.0"

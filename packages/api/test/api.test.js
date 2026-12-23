@@ -159,3 +159,8 @@ test('a WebSocket on another path is refused', async (t) => {
   const [err] = await once(socket, 'error');
   assert.match(err.message, /Unexpected server response: 400/);
 });
+
+test('a __proto__ key in the config sets nothing', () => {
+  const config = parseConfig("{ '__proto__': { greeting: 'from the prototype', port: 1 }, eventsPath: '/live' }");
+  assert.deepEqual(config, { port: 3000, greeting: 'hello', eventsPath: '/live' });
+});

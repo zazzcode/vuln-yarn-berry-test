@@ -9,6 +9,6 @@
     "test": "node --test"
   },
   "dependencies": {
-    "cookie-parser": "1.4.6"
+    "cookie-parser": "1.4.7"
   }
 }
