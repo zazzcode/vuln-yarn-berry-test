@@ -125,6 +125,7 @@ test('GET /greet/:name keeps punctuation and accents in the parameter', async (t
   }
 });
 
+// This records today's behavior. The input is the client's mistake, so a 400 would fit better than a 500.
 test('a malformed escape in the path is an error, and the next request works', async (t) => {
   const app = await start(t);
   const res = await fetch(`${app.base}/greet/%E0%A4%A`);
