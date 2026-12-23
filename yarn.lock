@@ -10,7 +10,7 @@ __metadata:
   resolution: "@harborview/api@workspace:packages/api"
   dependencies:
     "@harborview/shared": "workspace:*"
-    json5: "npm:2.2.1"
+    json5: "npm:2.2.3"
     page: "npm:1.11.6"
     strip-ansi: "npm:4.0.0"
     ws: "npm:8.17.0"
@@ -31,7 +31,7 @@ __metadata:
   dependencies:
     "@harborview/shared": "workspace:*"
     escape-html: "patch:escape-html@npm%3A1.0.3#~/.yarn/patches/escape-html-npm-1.0.3-376c22ee74.patch"
-    json5: "npm:2.2.1"
+    json5: "npm:2.2.3"
     minimist: "npm:1.2.8"
   languageName: unknown
   linkType: soft
@@ -97,12 +97,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"json5@npm:2.2.1":
-  version: 2.2.1
-  resolution: "json5@npm:2.2.1"
+"json5@npm:2.2.3":
+  version: 2.2.3
+  resolution: "json5@npm:2.2.3"
   bin:
     json5: lib/cli.js
-  checksum: 10c0/a7174bc4e146613750a04a8a7fe2bc4ab6f4cad20486f8d7026cc4546b3ee1dc3762fc5e7377557ae99414745aac782486e409f31c363084a455e05cb495ce7a
+  checksum: 10c0/5a04eed94810fa55c5ea138b2f7a5c12b97c3750bc63d11e511dcecbfef758003861522a070c2272764ee0f4e3e323862f386945aeb5b85b87ee43f084ba586c
   languageName: node
   linkType: hard
 
