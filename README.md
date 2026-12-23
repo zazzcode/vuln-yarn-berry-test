@@ -14,9 +14,9 @@ The root is a private workspace root. Yarn comes from Corepack (`packageManager`
 from `.nvmrc` (the 24 line, the same in `engines.node`).
 
 Yarn settings (`.yarnrc.yml`): the `node-modules` linker, a minimum release age of three days, and one
-package scope served from `registry.yarnpkg.com`. The root `package.json` has a `resolutions` entry that
-pins one transitive package, and one member uses a dependency patched with `yarn patch`; the patch is in
-`.yarn/patches/`. There are no zero-installs: no cache, no `.pnp.cjs` and no Yarn release are committed.
+package scope served from `registry.yarnpkg.com`. The root `package.json` has a `resolutions` section
+that pins two transitive packages, and one member uses a dependency patched with `yarn patch`; the patch is
+in `.yarn/patches/`. There are no zero-installs: no cache, no `.pnp.cjs` and no Yarn release are committed.
 
 ## Run it
 

@@ -18,6 +18,7 @@
     "@types/node": "24.19.4"
   },
   "resolutions": {
-    "undici-types": "7.24.6"
+    "undici-types": "7.24.6",
+    "path-to-regexp": "1.9.0"
   }
 }
