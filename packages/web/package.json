@@ -15,6 +15,6 @@
     "json5": "2.2.1"
   },
   "devDependencies": {
-    "minimist": "1.2.5"
+    "minimist": "1.2.8"
   }
 }
