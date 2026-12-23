@@ -2,7 +2,7 @@
   "name": "vuln-yarn-berry",
   "version": "1.0.0",
   "private": true,
-  "description": "A Yarn 4 workspace with known vulnerable dependencies, for testing dependency audit tools. Do not deploy.",
+  "description": "A Yarn 4 workspace. Do not deploy.",
   "license": "MIT",
   "packageManager": "yarn@4.19.0",
   "engines": {
