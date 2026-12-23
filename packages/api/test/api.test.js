@@ -4,6 +4,7 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { once } = require('node:events');
+const net = require('node:net');
 const { WebSocket } = require('ws');
 const { createApp } = require('../src/app.js');
 const { parseConfig, readConfig } = require('../src/config.js');
@@ -162,4 +163,48 @@ test('a WebSocket on another path is refused', async (t) => {
 test('a __proto__ key in the config sets nothing', () => {
   const config = parseConfig("{ '__proto__': { greeting: 'from the prototype', port: 1 }, eventsPath: '/live' }");
   assert.deepEqual(config, { port: 3000, greeting: 'hello', eventsPath: '/live' });
+});
+
+// rawUpgrade sends a WebSocket handshake by hand and resolves with the first answer.
+async function rawUpgrade(t, app) {
+  const { hostname, port, pathname } = new URL(app.ws);
+  const socket = net.connect(Number(port), hostname);
+  t.after(() => socket.destroy());
+  socket.write([
+    `GET ${pathname} HTTP/1.1`,
+    'Host: localhost',
+    'Connection: Upgrade',
+    'Upgrade: websocket',
+    `Sec-WebSocket-Key: ${Buffer.alloc(16).toString('base64')}`,
+    'Sec-WebSocket-Version: 13',
+    '',
+    '',
+  ].join('\r\n'));
+  const [answer] = await once(socket, 'data');
+  return { socket, answer: answer.toString('latin1') };
+}
+
+test('a malformed WebSocket frame closes only that connection', { timeout: 10_000 }, async (t) => {
+  const app = await start(t);
+  const { socket, answer } = await rawUpgrade(t, app);
+  assert.match(answer, /^HTTP\/1\.1 101 /);
+  const closed = once(socket, 'close');
+  socket.resume();
+  socket.write(Buffer.from([0x81, 0x01, 0x41])); // a client frame without the required mask
+  await closed;
+  assert.equal((await fetch(`${app.base}/health`)).status, 200);
+});
+
+test('a message in too many fragments closes only that connection', { timeout: 10_000 }, async (t) => {
+  const app = await start(t);
+  const socket = new WebSocket(app.ws);
+  t.after(() => socket.terminate());
+  await once(socket, 'open');
+  const closed = once(socket, 'close');
+  for (let i = 0; i <= 16 * 1024; i += 1) {
+    socket.send('a', { fin: false });
+  }
+  const [code] = await closed;
+  assert.equal(code, 1008);
+  assert.equal((await fetch(`${app.base}/health`)).status, 200);
 });
