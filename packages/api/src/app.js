@@ -67,6 +67,9 @@ function createApp(config) {
     }
   });
   events.on('connection', (socket) => {
+    // ws reports a bad frame or an exceeded limit here and closes this connection itself.
+    // Without a listener the error would end the process.
+    socket.on('error', () => {});
     socket.send(JSON.stringify({ type: 'hello', greeting: config.greeting }));
   });
   server.on('close', () => events.close());
