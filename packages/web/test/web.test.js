@@ -50,3 +50,22 @@ test('build --dry-run writes nothing', (t) => {
   build(['--out', out, '--dry-run'], pkg);
   assert.equal(fs.existsSync(out), false);
 });
+
+test('readSite rejects input of the wrong type', () => {
+  assert.throws(() => readSite(''), SyntaxError);
+  assert.throws(() => readSite("{ title: 'T', pages: {} }"), /title and a list of pages/);
+  assert.throws(() => readSite('{ pages: [] }'), /title and a list of pages/);
+});
+
+test('build options keep strings as text and accept both spellings', () => {
+  assert.equal(options(['--out=a=b']).out, 'a=b');
+  assert.equal(options(['--site', '007']).site, '007');
+  assert.equal(options(['--out']).out, '');
+  assert.equal(options(['--dry-run=false']).dryRun, false);
+  assert.equal(options(['--no-dry-run']).dryRun, false);
+  assert.deepEqual(options(['--', '--out', 'z']), options([]));
+});
+
+test('build fails when the site file is missing', () => {
+  assert.throws(() => build(['--site', 'content/none.json5', '--dry-run'], pkg), { code: 'ENOENT' });
+});
