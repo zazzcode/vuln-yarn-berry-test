@@ -33,7 +33,6 @@ __metadata:
     escape-html: "patch:escape-html@npm%3A1.0.3#~/.yarn/patches/escape-html-npm-1.0.3-376c22ee74.patch"
     json5: "npm:2.2.1"
     minimist: "npm:1.2.5"
-    node-serialize: "npm:0.0.4"
   languageName: unknown
   linkType: soft
 
@@ -111,13 +110,6 @@ __metadata:
   version: 1.2.5
   resolution: "minimist@npm:1.2.5"
   checksum: 10c0/c143b0c199af4df7a55c7a37b6465cdd438acdc6a3a345ba0fe9d94dfcc2042263f650879bc73be607c843deeaeaadf39c864e55bc6d80b36a025eca1a062ee7
-  languageName: node
-  linkType: hard
-
-"node-serialize@npm:0.0.4":
-  version: 0.0.4
-  resolution: "node-serialize@npm:0.0.4"
-  checksum: 10c0/2bd2e39dcd63c84d95c84c48782e4b5194df9dc332e831170a7af21019584fda9126dafb5e50475b2bcca86814625db5511579bb84968efae845cc0826d63f65
   languageName: node
   linkType: hard
 

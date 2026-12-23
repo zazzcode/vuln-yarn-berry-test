@@ -91,3 +91,71 @@ test('unknown routes and wrong methods are 404', async (t) => {
   assert.equal((await fetch(`${app.base}/nope`)).status, 404);
   assert.equal((await fetch(`${app.base}/health`, { method: 'POST' })).status, 404);
 });
+
+test('parseConfig fills in defaults and rejects input that is not an object', () => {
+  assert.deepEqual(parseConfig('{}'), { port: 3000, greeting: 'hello', eventsPath: '/events' });
+  assert.deepEqual(parseConfig('{ greeting: null }').greeting, 'hello');
+  assert.throws(() => parseConfig(''), SyntaxError);
+  assert.throws(() => parseConfig('null'), TypeError);
+});
+
+test('routes match whole path segments, ignoring case and a trailing slash', async (t) => {
+  const app = await start(t);
+  const cases = [
+    ['/health/', 200],
+    ['/HEALTH', 200],
+    ['/health?verbose=1', 200],
+    ['/health/more', 404],
+    ['/healthy', 404],
+    ['/greet/ada/', 200],
+    ['/greet/ada/lovelace', 404],
+    ['/greet/ada%2Flovelace', 404],
+    ['/', 404],
+  ];
+  for (const [url, status] of cases) {
+    assert.equal((await fetch(`${app.base}${url}`)).status, status, url);
+  }
+});
+
+test('GET /greet/:name keeps punctuation and accents in the parameter', async (t) => {
+  const app = await start(t);
+  for (const [url, name] of [['a.b-c', 'a.b-c'], ['%C3%A9mile', 'émile'], ['a_b~c', 'a_b~c']]) {
+    const res = await fetch(`${app.base}/greet/${url}`);
+    assert.deepEqual(await res.json(), { message: `hello from the api, ${name}` });
+  }
+});
+
+// This records today's behavior. The input is the client's mistake, so a 400 would fit better than a 500.
+test('a malformed escape in the path is an error, and the next request works', async (t) => {
+  const app = await start(t);
+  const res = await fetch(`${app.base}/greet/%E0%A4%A`);
+  assert.equal(res.status, 500);
+  assert.deepEqual(await res.json(), { error: 'URI malformed' });
+  assert.equal((await fetch(`${app.base}/health`)).status, 200);
+});
+
+test('GET /whoami keeps a broken JSON cookie as text', async (t) => {
+  const app = await start(t);
+  const res = await fetch(`${app.base}/whoami`, { headers: { cookie: 'user="ada"; prefs=j%3A%7B' } });
+  assert.deepEqual(await res.json(), { user: 'ada', prefs: 'j:{' });
+});
+
+test('POST /logs/clean handles an empty body, plain text and other control sequences', async (t) => {
+  const app = await start(t);
+  const cases = [
+    ['', []],
+    ['plain\n\nlines', ['plain', 'lines']],
+    ['\u001b[2Kcleared\n\u001b]0;title\u0007named\n\u009b32mgreen', ['cleared', 'named', 'green']],
+  ];
+  for (const [body, lines] of cases) {
+    const res = await fetch(`${app.base}/logs/clean`, { method: 'POST', body });
+    assert.deepEqual(await res.json(), { lines });
+  }
+});
+
+test('a WebSocket on another path is refused', async (t) => {
+  const app = await start(t);
+  const socket = new WebSocket(app.ws.replace('/events', '/other'));
+  const [err] = await once(socket, 'error');
+  assert.match(err.message, /Unexpected server response: 400/);
+});

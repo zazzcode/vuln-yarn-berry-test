@@ -20,3 +20,19 @@ test('slugify makes URL segments', () => {
   assert.equal(slugify('Hello, Wörld!'), 'hello-world');
   assert.equal(slugify('  Release notes 2.0  '), 'release-notes-2-0');
 });
+
+test('readCookies handles quotes, duplicates, spaces and malformed values', async () => {
+  const cases = [
+    ['a="quoted"', { a: 'quoted' }],
+    ['a=1; a=2', { a: '1' }],
+    [' a = 1 ;b=2', { a: '1', b: '2' }],
+    ['a=b=c', { a: 'b=c' }],
+    ['a=', { a: '' }],
+    ['no-value', {}],
+    ['a=%zz', { a: '%zz' }],
+    ['a=j%3A%7B', { a: 'j:{' }],
+  ];
+  for (const [cookie, expected] of cases) {
+    assert.deepEqual(await readCookies({ headers: { cookie } }), expected, cookie);
+  }
+});
