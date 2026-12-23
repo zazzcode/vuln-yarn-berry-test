@@ -122,12 +122,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"path-to-regexp@npm:~1.2.1":
-  version: 1.2.1
-  resolution: "path-to-regexp@npm:1.2.1"
+"path-to-regexp@npm:1.9.0":
+  version: 1.9.0
+  resolution: "path-to-regexp@npm:1.9.0"
   dependencies:
     isarray: "npm:0.0.1"
-  checksum: 10c0/ce48ff0a7434a8725239497c7f8ac1ea567eeccd818929ba59ef32ac49eab675c893d1b36a2870594238e0f8dbba70551dbfffcf358f8f43139b84cdaa56c308
+  checksum: 10c0/de9ddb01b84d9c2c8e2bed18630d8d039e2d6f60a6538595750fa08c7a6482512257464c8da50616f266ab2cdd2428387e85f3b089e4c3f25d0c537e898a0751
   languageName: node
   linkType: hard
 
